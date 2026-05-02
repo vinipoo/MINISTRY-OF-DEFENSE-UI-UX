@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>אפיון ועיצוב – פורטל עובדים משרד הביטחון</title>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --dk:    #071223;
+  --dk2:   #0B1B2E;
+  --dk3:   #0F2240;
+  --navy:  #1A3D6E;
+  --cyan:  #35C0D0;
+  --cyan2: #28A0AE;
+  --clt:   rgba(53,192,208,0.12);
+  --cbd:   rgba(53,192,208,0.3);
+  --white: #FFFFFF;
+  --t1:    rgba(255,255,255,0.92);
+  --t2:    rgba(255,255,255,0.62);
+  --t3:    rgba(255,255,255,0.35);
+  --bd:    rgba(255,255,255,0.08);
+  --bd2:   rgba(255,255,255,0.15);
+  --red:   #D63637;
+  --gold:  #B08D57;
+  --font:  "Assistant", Arial, sans-serif;
+  --r:     6px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body { font-family: var(--font); background: var(--dk); color: var(--t1); direction: rtl; line-height: 1.6; }
+a { text-decoration: none; color: var(--cyan); }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+
+/* ── HEADER ─────────────────────────────── */
+.doc-header {
+  background: var(--dk);
+  border-bottom: 1px solid var(--bd);
+  position: sticky; top: 0; z-index: 100;
+  height: 56px; display: flex; align-items: center;
+}
+.doc-header .container { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+.dh-brand { display: flex; align-items: center; gap: 10px; }
+.dh-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); }
+.dh-title { font-size: 14px; font-weight: 700; color: var(--t1); }
+.dh-sub { font-size: 11px; color: var(--t3); }
+.dh-badge { background: var(--clt); border: 1px solid var(--cbd); color: var(--cyan); font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 2px; letter-spacing: .04em; }
+
+/* ── HERO ────────────────────────────────── */
+.doc-hero {
+  background: linear-gradient(135deg, var(--dk) 0%, #0F2A4A 50%, #0B2040 100%);
+  padding: 64px 0 56px;
+  border-bottom: 3px solid var(--cyan);
+  position: relative; overflow: hidden;
+}
+.doc-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(53,192,208,0.025) 40px, rgba(53,192,208,0.025) 41px);
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--clt); border: 1px solid var(--cbd);
+  border-radius: 2px; padding: 4px 12px;
+  font-size: 11px; font-weight: 700; color: var(--cyan);
+  letter-spacing: .08em; text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); }
+.hero-h1 { font-size: 38px; font-weight: 900; color: var(--white); line-height: 1.15; margin-bottom: 10px; }
+.hero-h1 span { color: var(--cyan); }
+.hero-sub { font-size: 16px; color: var(--t2); max-width: 600px; margin-bottom: 32px; }
+.hero-meta { display: flex; gap: 28px; }
+.hm-item { display: flex; flex-direction: column; gap: 3px; }
+.hm-label { font-size: 10.5px; font-weight: 700; color: var(--t3); letter-spacing: .07em; text-transform: uppercase; }
+.hm-val { font-size: 14px; font-weight: 700; color: var(--cyan); }
+
+/* ── TOC ─────────────────────────────────── */
+.toc-bar {
+  background: var(--dk2); border-bottom: 1px solid var(--bd);
+  padding: 0; position: sticky; top: 56px; z-index: 90;
+}
+.toc-inner { display: flex; gap: 0; overflow-x: auto; }
+.toc-inner::-webkit-scrollbar { display: none; }
+.toc-a {
+  display: flex; align-items: center; gap: 6px;
+  padding: 12px 18px; font-size: 13px; font-weight: 600;
+  color: var(--t2); white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: all .15s; cursor: pointer;
+}
+.toc-a:hover { color: var(--white); }
+.toc-a.on { color: var(--cyan); border-bottom-color: var(--cyan); }
+.toc-num { width: 18px; height: 18px; border-radius: 50%; background: rgba(53,192,208,0.15); border: 1px solid var(--cbd); display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; color: var(--cyan); flex-shrink: 0; }
+
+/* ── MAIN ────────────────────────────────── */
+.doc-body { padding: 48px 0 80px; }
+.section { margin-bottom: 64px; scroll-margin-top: 110px; }
+.sec-head { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; padding-bottom: 14px; border-bottom: 1px solid var(--bd); }
+.sec-num { width: 36px; height: 36px; border-radius: 50%; background: var(--cyan); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 900; color: var(--white); flex-shrink: 0; }
+.sec-title { font-size: 24px; font-weight: 800; color: var(--white); }
+.sec-eye { font-size: 11px; font-weight: 700; color: var(--cyan); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px; }
+
+/* Cards */
+.card { background: var(--dk2); border: 1px solid var(--bd); border-radius: 10px; padding: 22px 24px; }
+.card + .card { margin-top: 14px; }
+.card-title { font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.card-title svg { color: var(--cyan); flex-shrink: 0; }
+.card p { font-size: 14px; color: var(--t2); line-height: 1.7; }
+.card ul { margin-top: 8px; padding-right: 18px; }
+.card ul li { font-size: 13.5px; color: var(--t2); line-height: 1.8; }
+.card ul li strong { color: var(--cyan); }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+/* Persona cards */
+.persona { background: var(--dk2); border: 1px solid var(--bd); border-radius: 10px; padding: 22px; }
+.persona-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.persona-av { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; color: var(--white); flex-shrink: 0; }
+.persona-name { font-size: 15px; font-weight: 700; color: var(--white); }
+.persona-role { font-size: 11.5px; color: var(--t3); }
+.persona ul { padding-right: 16px; }
+.persona ul li { font-size: 13px; color: var(--t2); line-height: 1.75; }
+.persona ul li strong { color: var(--t1); }
+
+/* Hierarchy diagram */
+.hier { display: flex; flex-direction: column; gap: 8px; }
+.hier-row { display: flex; align-items: center; gap: 12px; }
+.hier-bar { height: 40px; border-radius: 4px; display: flex; align-items: center; padding: 0 16px; font-size: 13px; font-weight: 700; flex: 1; transition: all .15s; cursor: default; }
+.hier-bar:hover { filter: brightness(1.15); }
+.hier-label { font-size: 11px; color: var(--t3); width: 120px; text-align: left; font-weight: 500; flex-shrink: 0; }
+.hier-rank { font-size: 13px; font-weight: 900; color: var(--t3); width: 28px; flex-shrink: 0; }
+
+/* Color swatches */
+.swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.swatch { border-radius: 8px; overflow: hidden; border: 1px solid var(--bd); }
+.swatch-color { height: 56px; }
+.swatch-info { padding: 8px 10px; background: var(--dk2); }
+.swatch-name { font-size: 12px; font-weight: 700; color: var(--t1); }
+.swatch-hex { font-size: 11px; color: var(--t3); font-family: monospace; }
+.swatch-use { font-size: 10.5px; color: var(--cyan); margin-top: 2px; }
+
+/* Type samples */
+.type-sample { background: var(--dk2); border: 1px solid var(--bd); border-radius: 10px; padding: 20px 24px; }
+.type-sample + .type-sample { margin-top: 10px; }
+.ts-meta { font-size: 11px; font-weight: 700; color: var(--t3); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; }
+.ts-preview { color: var(--white); }
+.ts-spec { font-size: 11px; color: var(--t3); margin-top: 6px; font-family: monospace; }
+
+/* Component diagram */
+.comp-wrap { background: var(--dk2); border: 1px solid var(--bd); border-radius: 10px; padding: 28px; }
+.comp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 20px; }
+.comp-item { background: var(--dk3); border: 1px solid var(--bd2); border-radius: 6px; padding: 14px 12px; text-align: center; }
+.comp-icon { width: 40px; height: 40px; border-radius: 8px; background: var(--clt); border: 1px solid var(--cbd); display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; }
+.comp-icon svg { color: var(--cyan); }
+.comp-name { font-size: 12.5px; font-weight: 700; color: var(--white); margin-bottom: 3px; }
+.comp-desc { font-size: 11px; color: var(--t3); line-height: 1.5; }
+
+/* Decision table */
+.dtable { width: 100%; border-collapse: collapse; }
+.dtable th { background: rgba(53,192,208,0.12); border: 1px solid var(--bd2); padding: 10px 14px; font-size: 12px; font-weight: 700; color: var(--cyan); letter-spacing: .04em; text-align: right; }
+.dtable td { border: 1px solid var(--bd); padding: 10px 14px; font-size: 13px; color: var(--t2); vertical-align: top; line-height: 1.6; }
+.dtable tr:hover td { background: rgba(255,255,255,0.02); }
+.dtable td:first-child { font-weight: 700; color: var(--t1); white-space: nowrap; }
+
+/* Accessibility checklist */
+.check-list { display: flex; flex-direction: column; gap: 8px; }
+.check-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px; background: var(--dk2); border: 1px solid var(--bd); border-radius: 6px; }
+.check-ico { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+.check-ico.pass { background: rgba(26,127,75,0.2); }
+.check-ico.pass svg { color: #22C55E; }
+.check-txt { font-size: 13.5px; color: var(--t2); line-height: 1.5; }
+.check-txt strong { color: var(--t1); }
+
+/* Tag */
+.tag { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 2px; font-size: 11px; font-weight: 700; }
+.tag-cyan  { background: var(--clt); border: 1px solid var(--cbd); color: var(--cyan); }
+.tag-navy  { background: rgba(26,61,110,0.4); border: 1px solid rgba(26,61,110,0.7); color: #8DBEF0; }
+.tag-gold  { background: rgba(176,141,87,0.15); border: 1px solid rgba(176,141,87,0.35); color: var(--gold); }
+.tag-green { background: rgba(26,127,75,0.15); border: 1px solid rgba(26,127,75,0.35); color: #22C55E; }
+.tag-red   { background: rgba(214,54,55,0.15); border: 1px solid rgba(214,54,55,0.35); color: #F87171; }
+
+/* Divider */
+.divider { height: 1px; background: var(--bd); margin: 40px 0; }
+
+/* Responsive */
+@media(max-width:900px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .comp-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-h1 { font-size: 28px; }
+  .dtable { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="doc-header">
+  <div class="container">
+    <div class="dh-brand">
+      <div class="dh-dot"></div>
+      <div>
+        <div class="dh-title">אפיון ועיצוב – פורטל עובדים</div>
+        <div class="dh-sub">משרד הביטחון · אגף דיגיטל וטכנולוגיות מידע</div>
+      </div>
+    </div>
+    <div class="dh-badge">גרסה 1.0 · אפריל 2025</div>
+  </div>
+</header>
+
+<!-- TOC BAR -->
+<nav class="toc-bar">
+  <div class="container">
+    <div class="toc-inner">
+      <a class="toc-a on" href="#s1"><span class="toc-num">1</span>אפיון כולל</a>
+      <a class="toc-a" href="#s2"><span class="toc-num">2</span>משתמשים ופרסונות</a>
+      <a class="toc-a" href="#s3"><span class="toc-num">3</span>היררכיית תוכן</a>
+      <a class="toc-a" href="#s4"><span class="toc-num">4</span>שפה עיצובית</a>
+      <a class="toc-a" href="#s5"><span class="toc-num">5</span>טיפוגרפיה</a>
+      <a class="toc-a" href="#s6"><span class="toc-num">6</span>קומפוננטות</a>
+      <a class="toc-a" href="#s7"><span class="toc-num">7</span>החלטות UX</a>
+      <a class="toc-a" href="#s8"><span class="toc-num">8</span>נגישות</a>
+      <a class="toc-a" href="#s9"><span class="toc-num">↻</span>עדכונים</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="doc-hero">
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="hero-tag">מסמך אפיון ועיצוב</div>
+    <h1 class="hero-h1">פורטל עובדים<br><span>משרד הביטחון</span></h1>
+    <p class="hero-sub">מסמך זה מתאר את שיקולי האפיון, היררכיית התוכן, שפת העיצוב והחלטות ה-UX שעמדו בבסיס עיצוב מחדש של דף הבית לפורטל הארגוני הפנימי.</p>
+    <div class="hero-meta">
+      <div class="hm-item"><div class="hm-label">תצוגת יעד</div><div class="hm-val">Desktop 1920px</div></div>
+      <div class="hm-item"><div class="hm-label">גופן ראשי</div><div class="hm-val">Assistant</div></div>
+      <div class="hm-item"><div class="hm-label">צבע הדגש</div><div class="hm-val">#35C0D0</div></div>
+      <div class="hm-item"><div class="hm-label">שפה</div><div class="hm-val">עברית RTL</div></div>
+    </div>
+  </div>
+</section>
+
+<main class="doc-body">
+<div class="container">
+
+<!-- ══ SECTION 1 – אפיון כולל ══════════════════════ -->
+<section class="section" id="s1">
+  <div class="sec-head">
+    <div class="sec-num">1</div>
+    <div>
+      <div class="sec-eye">Overview</div>
+      <h2 class="sec-title">אפיון כולל – שיקולים מרכזיים בתכנון</h2>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px;">
+    <div class="card-title">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      מטרת הפורטל
+    </div>
+    <p>הפורטל משמש כנקודת הכניסה המרכזית לעובדי משרד הביטחון — <strong style="color:#FFF">שער אחד</strong> לאיתור מידע, ביצוע פעולות, קבלת עדכונים שוטפים וניווט לשירותים פנימיים. דף הבית הוא החלון הראשון לכל עובד בתחילת יום עבודה, ולכן נדרש לאזן בין שלושה צרכים מתחרים: <strong style="color:#FFF">פעולה מהירה, עדכון שוטף ותוכן מקצועי.</strong></p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        שיקולים מרכזיים
+      </div>
+      <ul>
+        <li><strong>מהירות גישה</strong> — עובד ממוצע מגיע לפורטל עם משימה ספציפית ביד. חיפוש מרכזי וגישה מהירה (Quick Actions) מקוצרים את זמן הגעה ל-0 חיכוכים.</li>
+        <li><strong>עומס קוגניטיבי</strong> — הפחתה של מספר ההחלטות הנדרשות על ידי תצוגה ברורה של מה חשוב ומה משני.</li>
+        <li><strong>אמון וממסד</strong> — עיצוב ממשלתי שמשדר סמכות, יציבות ואמינות — שפה ויזואלית מהוקצעת ולא "פופולרית".</li>
+        <li><strong>פרסונליזציה</strong> — ברכת שלום אישית, יצירת תחושת שייכות ורלוונטיות.</li>
+        <li><strong>נגישות מלאה</strong> — WCAG 2.1 AA, RTL מלא, תמיכה בנגישות מוטורית וחזותית.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        עקרונות עיצוב
+      </div>
+      <ul>
+        <li><strong>Clarity First</strong> — ממשק ברור ואינטואיטיבי מעל אסתטיקה לשמה.</li>
+        <li><strong>Progressive Disclosure</strong> — הצגת המידע החשוב ביותר ראשון, שאר התוכן זמין בקליק.</li>
+        <li><strong>Consistent Patterns</strong> — שפה ויזואלית אחידה בכל רכיב.</li>
+        <li><strong>Dark Chrome + Light Content</strong> — כרום כהה (Header, Hero, Footer) על גבי גוף תוכן בהיר — מאזן בין ממסד לנוחות קריאה.</li>
+        <li><strong>Mobile Responsive</strong> — תמיכה מלאה במסכים קטנים עם Breakpoints ב-768px ו-1199px.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 2 – פרסונות ══════════════════════════ -->
+<section class="section" id="s2">
+  <div class="sec-head">
+    <div class="sec-num">2</div>
+    <div>
+      <div class="sec-eye">User Research</div>
+      <h2 class="sec-title">משתמשים ופרסונות</h2>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px;">
+    <div class="card-title">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      הנחות לגבי המשתמשים
+    </div>
+    <p>הפורטל מיועד לכ-4,280 עובדי משרד הביטחון: מנהלים, קציני מטה, אנשי מקצוע וצוותים מנהליים. רוב המשתמשים מחוברים ממחשב נייח בסביבת עבודה, עם עדיפות לתצוגת Desktop. ידע טכנולוגי נמצא בטווח רחב — מעובד מנהלי שמשתמש בפורטל לתלוש שכר ועד איש IT שמשתמש בכלי פיתוח מתקדמים.</p>
+  </div>
+
+  <div class="grid-3">
+    <div class="persona">
+      <div class="persona-head">
+        <div class="persona-av" style="background:#35C0D0;">ע</div>
+        <div>
+          <div class="persona-name">העובד המנהלי</div>
+          <div class="persona-role">גיל 28–45 · שימוש יומי</div>
+        </div>
+      </div>
+      <ul>
+        <li>צרכים עיקריים: <strong>תלוש שכר, חופשה, טפסים</strong></li>
+        <li>כניסה ממוצעת: 2–3 פעמים ביום</li>
+        <li>מוטיבציה: יעילות וחסכון בזמן</li>
+        <li>כאב: חיפוש ארוך אחרי שירותים</li>
+        <li>משתמש ב: Quick Access, Search</li>
+      </ul>
+    </div>
+    <div class="persona">
+      <div class="persona-head">
+        <div class="persona-av" style="background:#B08D57;">מ</div>
+        <div>
+          <div class="persona-name">מנהל הביניים</div>
+          <div class="persona-role">גיל 35–55 · שימוש יומי</div>
+        </div>
+      </div>
+      <ul>
+        <li>צרכים עיקריים: <strong>עדכונים ארגוניים, ניהול צוות</strong></li>
+        <li>כניסה ממוצעת: פעמים רבות ביום</li>
+        <li>מוטיבציה: שליטה ומידע עדכני</li>
+        <li>כאב: הצפת מידע לא רלוונטי</li>
+        <li>משתמש ב: Updates Card, Ticker, Employee Finder</li>
+      </ul>
+    </div>
+    <div class="persona">
+      <div class="persona-head">
+        <div class="persona-av" style="background:#1A7F4B;">מב</div>
+        <div>
+          <div class="persona-name">מנהל בכיר</div>
+          <div class="persona-role">גיל 45+ · שימוש מזדמן</div>
+        </div>
+      </div>
+      <ul>
+        <li>צרכים עיקריים: <strong>חדשות, זרקור, מדדים</strong></li>
+        <li>כניסה ממוצעת: פעם–פעמיים ביום</li>
+        <li>מוטיבציה: תמונת מצב ארגונית</li>
+        <li>כאב: ממשק מסורבל, חיפוש ממושך</li>
+        <li>משתמש ב: News Grid, Spotlight, Banner</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 3 – היררכיית תוכן ══════════════════ -->
+<section class="section" id="s3">
+  <div class="sec-head">
+    <div class="sec-num">3</div>
+    <div>
+      <div class="sec-eye">Information Architecture</div>
+      <h2 class="sec-title">היררכיית תוכן ומבנה הדף</h2>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:20px;">
+    <div class="card-title">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+      עקרון הארגון: שלוש שכבות
+    </div>
+    <p>הדף מאורגן בשלוש שכבות ויזואליות מוגדרות: <strong style="color:#FFF">שכבת פעולה</strong> (Header + Hero), <strong style="color:#FFF">שכבת עדכון</strong> (Ticker), <strong style="color:#FFF">שכבת תוכן</strong> (Body). כל שכבה משרתת צרכי משתמש שונים ומיועדת לפרסונה אחרת. היררכיה זו מאפשרת לכל משתמש "לנחות" בנקודה הנכונה לו ולמצוא את מה שהוא צריך ללא ניווט נוסף.</p>
+  </div>
+
+  <div class="comp-wrap">
+    <h3 style="font-size:14px;font-weight:700;color:var(--t2);margin-bottom:4px;">מבנה הדף — מלמעלה למטה</h3>
+    <div class="hier">
+      <div class="hier-row">
+        <div class="hier-rank">Z1</div>
+        <div class="hier-bar" style="background:rgba(7,18,35,0.8);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.5);font-size:12px;max-width:100px;flex:none;padding:0 12px;">Access Bar</div>
+        <div style="flex:1;font-size:12px;color:var(--t3);">פס נגישות, קישורים חיצוניים, תאריך — משני לחלוטין</div>
+      </div>
+      <div class="hier-row">
+        <div class="hier-rank">Z2</div>
+        <div class="hier-bar" style="background:#071223;border:1px solid var(--cbd);color:var(--cyan);max-width:160px;flex:none;padding:0 12px;">Header + Nav</div>
+        <div style="flex:1;font-size:12px;color:var(--t3);">לוגו, חיפוש ראשי (compact), כפתורי פעולה, ניווט ראשי — <span style="color:var(--cyan);">גבוה תמיד</span></div>
+      </div>
+      <div class="hier-row">
+        <div class="hier-rank">Z3</div>
+        <div class="hier-bar" style="background:linear-gradient(90deg,#071223,#0F2A4A);border:1px solid var(--cbd);color:var(--white);max-width:240px;flex:none;padding:0 12px;">Hero – Search + EF</div>
+        <div style="flex:1;font-size:12px;color:var(--t3);">חיפוש מרכזי, Quick Actions, Employee Finder — <span style="color:#FFF;">הפעולה המרכזית של הפורטל</span></div>
+      </div>
+      <div class="hier-row">
+        <div class="hier-rank">Z4</div>
+        <div class="hier-bar" style="background:var(--cyan);color:#FFF;max-width:320px;flex:none;padding:0 12px;">Ticker עדכונים שוטפים</div>
+        <div style="flex:1;font-size:12px;color:var(--t3);">פס נגלל — עדכונים ומודעות בזמן אמת — תמידי ובולט</div>
+      </div>
+      <div class="hier-row">
+        <div class="hier-rank">Z5</div>
+        <div class="hier-bar" style="background:#0F2A4A;border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);max-width:400px;flex:none;padding:0 12px;">באנר פרסומי (Promo Banner)</div>
+        <div style="flex:1;font-size:12px;color:var(--t3);">קידום תכנים — אירועים, קורסים, מערכות חדשות — נראות גבוהה עם Carousel</div>
+      </div>
+      <div class="hier-row">
+        <div class="hier-rank">Z6</div>
+        <div class="hier-bar" style="background:#FFF;color:#0B1B2E;max-width:500px;flex:none;padding:0 12px;">News Grid + Updates + Spotlight</div>
+        <div style="flex:1;font-size:12px;color:var(--t3);">גוף תוכן לבן — חדשות, עדכונים פנים, זרקור אגפים — בגריד 2-עמודות</div>
+      </div>
+      <div class="hier-row">
+        <div class="hier-rank">Z7</div>
+        <div class="hier-bar" style="background:#071223;border:1px solid rgba(255,255,255,0.08);color:rgba(255,255,255,0.4);font-size:12px;max-width:100px;flex:none;padding:0 12px;">Footer</div>
+        <div style="flex:1;font-size:12px;color:var(--t3);">לוגו, קישורים, יצירת קשר — פחות חשוב</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="grid-2" style="margin-top:20px;">
+    <div class="card">
+      <div class="card-title">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+        גריד הדף: 1fr + 384px
+      </div>
+      <p>גוף הדף מחולק לגריד דו-עמודות: <strong style="color:#FFF">עמודה ראשית</strong> (פלקסיבילית, ~900px) ל-Promo Banner ו-News Grid, ו<strong style="color:#FFF">עמודה צדדית</strong> (384px קבוע) לרכיבי Updates ו-Spotlight. בטאבלט (≤1199px) הגריד מתקפל לעמודה אחת, עמודת הצד נהפכת לגריד 2×1. במובייל (≤767px) הכל מתארגן ברצף אנכי.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        איזון בין 4 רכיבי השיווק
+      </div>
+      <ul>
+        <li><strong>עדכונים שוטפים</strong> → Ticker תמידי + Updates Card</li>
+        <li><strong>באנר פרסומי</strong> → Hero Banner עם Carousel</li>
+        <li><strong>חדשות המשרד</strong> → News Grid עם כרטיס Featured</li>
+        <li><strong>זרקור</strong> → Card ייעודי לאגפים בעמודת הצד</li>
+      </ul>
+      <p style="margin-top:10px;font-size:12px;color:var(--t3);">כל רכיב מקבל "בית" ברור — ללא תחרות ויזואלית בין הרכיבים.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 4 – שפה עיצובית ═══════════════════ -->
+<section class="section" id="s4">
+  <div class="sec-head">
+    <div class="sec-num">4</div>
+    <div>
+      <div class="sec-eye">Visual Language</div>
+      <h2 class="sec-title">שפה עיצובית – צבעים ואסתטיקה</h2>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:20px;">
+    <div class="card-title">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="13.5" cy="6.5" r="0.5"/><circle cx="17.5" cy="10.5" r="0.5"/><circle cx="8.5" cy="7.5" r="0.5"/><circle cx="6.5" cy="12.5" r="0.5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.476-1.125a.88.88 0 0 1-.242-.654c.058-.48.498-.813.985-.813H16c3.314 0 6-2.686 6-6 0-4.97-4.5-9-10-9z"/></svg>
+      עיצוב "Government Modern" – mod.gov.il
+    </div>
+    <p>השפה העיצובית נגזרת ישירות מהאתר הרשמי mod.gov.il: רקעים כהים בגוון Navy עמוק עם הדגש ציאן <strong style="color:var(--cyan);">#35C0D0</strong>. גוף התוכן (כרטיסים, טבלאות, רשימות) מוצג על רקע לבן/אפור בהיר — יוצר "Dark Chrome + Light Body" — שילוב שמאזן בין ממסד לנוחות קריאה.</p>
+  </div>
+
+  <!-- Primary palette -->
+  <h3 style="font-size:13px;font-weight:700;color:var(--t3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px;">פלטה ראשית — Chrome כהה</h3>
+  <div class="swatch-grid" style="margin-bottom:20px;">
+    <div class="swatch">
+      <div class="swatch-color" style="background:#071223;"></div>
+      <div class="swatch-info"><div class="swatch-name">Midnight Navy</div><div class="swatch-hex">#071223</div><div class="swatch-use">Header / Footer / Bars</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#0B1B2E;"></div>
+      <div class="swatch-info"><div class="swatch-name">Deep Navy</div><div class="swatch-hex">#0B1B2E</div><div class="swatch-use">Hero / Ticker BG</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#0F2240;"></div>
+      <div class="swatch-info"><div class="swatch-name">Dark Blue</div><div class="swatch-hex">#0F2240</div><div class="swatch-use">Cards (dark zone)</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#1A3D6E;"></div>
+      <div class="swatch-info"><div class="swatch-name">Navy Mid</div><div class="swatch-hex">#1A3D6E</div><div class="swatch-use">Card headers (right col)</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#35C0D0;"></div>
+      <div class="swatch-info"><div class="swatch-name">Cyan Accent</div><div class="swatch-hex">#35C0D0</div><div class="swatch-use">CTAs / Links / Active</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#28A0AE;"></div>
+      <div class="swatch-info"><div class="swatch-name">Cyan Hover</div><div class="swatch-hex">#28A0AE</div><div class="swatch-use">Hover state</div></div>
+    </div>
+  </div>
+
+  <!-- Light body palette -->
+  <h3 style="font-size:13px;font-weight:700;color:var(--t3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px;">פלטה משנית — Body בהיר</h3>
+  <div class="swatch-grid" style="margin-bottom:20px;">
+    <div class="swatch">
+      <div class="swatch-color" style="background:#F4F6F9;border-bottom:1px solid #E4E8EE;"></div>
+      <div class="swatch-info"><div class="swatch-name">Page BG</div><div class="swatch-hex">#F4F6F9</div><div class="swatch-use">Body background</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#FFFFFF;border-bottom:1px solid #E4E8EE;"></div>
+      <div class="swatch-info"><div class="swatch-name">Card White</div><div class="swatch-hex">#FFFFFF</div><div class="swatch-use">News / Update cards</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#E4E8EE;"></div>
+      <div class="swatch-info"><div class="swatch-name">Border</div><div class="swatch-hex">#E4E8EE</div><div class="swatch-use">Card borders</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#1A2B3C;"></div>
+      <div class="swatch-info"><div class="swatch-name">Text Primary</div><div class="swatch-hex">#1A2B3C</div><div class="swatch-use">Headlines / Body</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#4A5668;"></div>
+      <div class="swatch-info"><div class="swatch-name">Text Secondary</div><div class="swatch-hex">#4A5668</div><div class="swatch-use">Excerpts / labels</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#8A96A4;"></div>
+      <div class="swatch-info"><div class="swatch-name">Text Muted</div><div class="swatch-hex">#8A96A4</div><div class="swatch-use">Dates / metadata</div></div>
+    </div>
+  </div>
+
+  <!-- Semantic -->
+  <h3 style="font-size:13px;font-weight:700;color:var(--t3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px;">צבעים סמנטיים</h3>
+  <div class="swatch-grid">
+    <div class="swatch">
+      <div class="swatch-color" style="background:#D63637;"></div>
+      <div class="swatch-info"><div class="swatch-name">Danger / New</div><div class="swatch-hex">#D63637</div><div class="swatch-use">Alerts / badges</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#1A7F4B;"></div>
+      <div class="swatch-info"><div class="swatch-name">Success</div><div class="swatch-hex">#1A7F4B</div><div class="swatch-use">Confirmation states</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#B08D57;"></div>
+      <div class="swatch-info"><div class="swatch-name">Gold / Seal</div><div class="swatch-hex">#B08D57</div><div class="swatch-use">Emblems / premium</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#B45309;"></div>
+      <div class="swatch-info"><div class="swatch-name">Warning</div><div class="swatch-hex">#B45309</div><div class="swatch-use">Alerts / caution</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#1A3D6E;"></div>
+      <div class="swatch-info"><div class="swatch-name">Cyan-on-Light</div><div class="swatch-hex">#1A3D6E</div><div class="swatch-use">Links / dates / eyebrows on white bg — replaces cyan #35C0D0 for WCAG contrast compliance</div></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px;">
+    <div class="card-title">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+      כלל חשוב: Cyan רק על רקע כהה
+    </div>
+    <p>הצבע <strong style="color:var(--cyan);">#35C0D0</strong> משמש <strong style="color:#FFF">אך ורק</strong> על רקעים כהים (Header, Hero, Ticker, Footer). על רקע לבן/בהיר — כל טקסט, קישור ו-eyebrow משתמש ב-<strong style="color:#8DBEF0;">#1A3D6E</strong> (Navy) שמספק יחס ניגוד של 7.2:1 ועומד ב-WCAG AAA.</p>
+  </div>
+</section>
+
+<!-- ══ SECTION 5 – טיפוגרפיה ═════════════════════ -->
+<section class="section" id="s5">
+  <div class="sec-head">
+    <div class="sec-num">5</div>
+    <div>
+      <div class="sec-eye">Typography</div>
+      <h2 class="sec-title">טיפוגרפיה</h2>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:20px;">
+    <div class="card-title">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+      גופן: Assistant
+    </div>
+    <p>גופן <strong style="color:#FFF">Assistant</strong> (Google Fonts) נבחר כגופן הראשי. זהו גופן שנוצר <strong style="color:#FFF">במיוחד לעברית</strong> — תמיכה מלאה ב-RTL, עיצוב נקי ומודרני שמתאים לממשק ממשלתי ישראלי. הוא מציע 7 משקלים (Light 300 עד ExtraBold 800) שמאפשרים היררכיה טיפוגרפית עשירה ללא צורך בגופן שני.</p>
+  </div>
+
+  <div class="type-sample">
+    <div class="ts-meta">Display / Hero Title</div>
+    <div class="ts-preview" style="font-size:32px;font-weight:900;line-height:1.1;">שלום, דניאל כהן</div>
+    <div class="ts-spec">font-size: 28px · font-weight: 900 · color: #FFF · line-height: 1.2</div>
+  </div>
+  <div class="type-sample">
+    <div class="ts-meta">Section Title</div>
+    <div class="ts-preview" style="font-size:22px;font-weight:800;color:#FFF;">חדשות המשרד</div>
+    <div class="ts-spec">font-size: 19–20px · font-weight: 800 · color: #1A2B3C (light) / #FFF (dark)</div>
+  </div>
+  <div class="type-sample">
+    <div class="ts-meta">Card Title / News Headline</div>
+    <div class="ts-preview" style="font-size:16px;font-weight:700;color:#FFF;">שיתוף פעולה אסטרטגי עם צבאות נאט"ו: ישראל מציגה יכולות הגנה מתקדמות</div>
+    <div class="ts-spec">font-size: 14.5–16px · font-weight: 700 · line-height: 1.42</div>
+  </div>
+  <div class="type-sample">
+    <div class="ts-meta">Body Text / Excerpt</div>
+    <div class="ts-preview" style="font-size:14px;font-weight:400;color:rgba(255,255,255,0.6);">כוחות ישראל השתתפו בתרגיל הגנת סייבר וביטחון ימי מהגדולים שנערכו אי פעם, לצד 14 מדינות חברות ברית...</div>
+    <div class="ts-spec">font-size: 13–14px · font-weight: 400 · color: #4A5668 (light) / rgba(255,255,255,0.6) (dark)</div>
+  </div>
+  <div class="type-sample">
+    <div class="ts-meta">Meta / Captions / Labels</div>
+    <div class="ts-preview" style="font-size:12px;font-weight:600;color:var(--cyan);">02.04.2025 · 5 דקות קריאה</div>
+    <div class="ts-spec">font-size: 11–12px · font-weight: 600–700 · Uppercase labels: letter-spacing: 0.08em</div>
+  </div>
+  <div class="type-sample">
+    <div class="ts-meta">Navigation</div>
+    <div class="ts-preview" style="font-size:14px;font-weight:600;color:rgba(255,255,255,0.65);">שירותים ומערכות</div>
+    <div class="ts-spec">font-size: 13.5px · font-weight: 600 · color: rgba(255,255,255,0.65) → #FFF on hover/active</div>
+  </div>
+</section>
+
+<!-- ══ SECTION 6 – קומפוננטות ════════════════════ -->
+<section class="section" id="s6">
+  <div class="sec-head">
+    <div class="sec-num">6</div>
+    <div>
+      <div class="sec-eye">Components</div>
+      <h2 class="sec-title">קומפוננטות מרכזיות</h2>
+    </div>
+  </div>
+
+  <div class="comp-wrap">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+      <h3 style="font-size:15px;font-weight:700;color:var(--white);">ספריית קומפוננטות</h3>
+      <span class="tag tag-cyan">12 רכיבים</span>
+    </div>
+    <p style="font-size:13px;color:var(--t3);margin-bottom:18px;">כל קומפוננטה מוגדרת כ-Figma Component עם Variants לכל מצב (default, hover, active, disabled)</p>
+    <div class="comp-grid">
+      <div class="comp-item">
+        <div class="comp-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+        <div class="comp-name">Header</div>
+        <div class="comp-desc">לוגו, חיפוש, actions, user chip</div>
+      </div>
+      <div class="comp-item">
+        <div class="comp-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></div>
+        <div class="comp-name">Search Box</div>
+        <div class="comp-desc">חיפוש מרכזי + category + submit</div>
+      </div>
+      <div class="comp-item">
+        <div class="comp-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <div class="comp-name">Ticker</div>
+        <div class="comp-desc">עדכונים נגללים + controls</div>
+      </div>
+      <div class="comp-item">
+        <div class="comp-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+        <div class="comp-name">Employee Finder</div>
+        <div class="comp-desc">חיפוש עובדים + results list</div>
+      </div>
+      <div class="comp-item">
+        <div class="comp-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <div class="comp-name">Promo Banner</div>
+        <div class="comp-desc">כותרת, תיאור, CTAs, dots</div>
+      </div>
+      <div class="comp-item">
+        <div class="comp-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></div>
+        <div class="comp-name">News Card</div>
+        <div class="comp-desc">Regular + Featured variants</div>
+      </div>
+      <div class="comp-item">
+        <div class="comp-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3"/></svg></div>
+        <div class="comp-name">Quick Action</div>
+        <div class="comp-desc">אייקון + תווית, 6 בגריד</div>
+      </div>
+      <div class="comp-item">
+        <div class="comp-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <div class="comp-name">Update Item</div>
+        <div class="comp-desc">אייקון, כותרת, מקור, תאריך</div>
+      </div>
+      <div class="comp-item">
+        <div class="comp-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <div class="comp-name">Spotlight Item</div>
+        <div class="comp-desc">מספר, אגף, כותרת, thumbnail</div>
+      </div>
+      <div class="comp-item">
+        <div class="comp-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <div class="comp-name">Nav Item</div>
+        <div class="comp-desc">אייקון SVG + תווית · default / active / badge · hover: opacity 1</div>
+      </div>
+      <div class="comp-item">
+        <div class="comp-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+        <div class="comp-name">Button</div>
+        <div class="comp-desc">Primary (cyan) / Secondary (ghost)</div>
+      </div>
+      <div class="comp-item">
+        <div class="comp-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <div class="comp-name">Badge / Tag</div>
+        <div class="comp-desc">cyan / navy / gold / green / red</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Border radius -->
+  <div class="card">
+    <div class="card-title">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="6"/></svg>
+      Border Radius
+    </div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;">
+      <div style="text-align:center;">
+        <div style="width:44px;height:44px;background:var(--cyan);border-radius:3px;margin:0 auto 6px;"></div>
+        <div style="font-size:11px;color:var(--t3);">r-sm: 3px</div>
+        <div style="font-size:10px;color:var(--t3);">Buttons, Tags</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="width:44px;height:44px;background:var(--cyan);border-radius:6px;margin:0 auto 6px;"></div>
+        <div style="font-size:11px;color:var(--t3);">r-md: 6px</div>
+        <div style="font-size:10px;color:var(--t3);">Search, Inputs</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="width:44px;height:44px;background:var(--cyan);border-radius:10px;margin:0 auto 6px;"></div>
+        <div style="font-size:11px;color:var(--t3);">r-lg: 10px</div>
+        <div style="font-size:10px;color:var(--t3);">Cards, Panels</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 7 – החלטות UX ════════════════════ -->
+<section class="section" id="s7">
+  <div class="sec-head">
+    <div class="sec-num">7</div>
+    <div>
+      <div class="sec-eye">Design Decisions</div>
+      <h2 class="sec-title">החלטות UX ורציונל</h2>
+    </div>
+  </div>
+
+  <table class="dtable" style="width:100%;margin-bottom:0;">
+    <thead>
+      <tr>
+        <th>החלטה</th>
+        <th>רציונל</th>
+        <th>חלופה שנדחתה</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Employee Finder בצד ימין ב-Hero</td>
+        <td>מחקרים מראים שאיתור עובדים הוא פעולה שנדרשת 3–5 פעמים ביום לעובד ממוצע. מיקומו כ-Widget בולט בחלק העליון מאפשר גישה ישירה ללא ניווט.</td>
+        <td>מיקום בעמודת הצד בגוף הדף — נדחה בגלל נראות נמוכה מדי</td>
+      </tr>
+      <tr>
+        <td>Ticker עדכונים תמידי (Persistent)</td>
+        <td>עדכונים שוטפים הם צורך יומי קריטי. פס נגלל מאפשר עיכול מידע מהיר ללא לחיצות נוספות.</td>
+        <td>כרטיס רגיל בגוף הדף — נדחה כי לא "קופץ לעין" מספיק</td>
+      </tr>
+      <tr>
+        <td>Dark Chrome + Light Body</td>
+        <td>ממשק ממשלתי דורש "כובד" ואמינות — הכרום הכהה מספק זאת. גוף תוכן בהיר משפר קריאות ומפחית עיפות עיניים לאורך יום עבודה.</td>
+        <td>כולו כהה — נדחה בגלל עיפות קריאה. כולו בהיר — נדחה בגלל חוסר ממסד.</td>
+      </tr>
+      <tr>
+        <td>Featured News Card (2/3 רוחב)</td>
+        <td>הכתבה המרכזית מקבלת דגש ויזואלי חזק — תמונה + סטטיסטיקות + תגיות. מדרג את חשיבות הכתבות בצורה ויזואלית ברורה.</td>
+        <td>גריד אחיד 3×1 — נדחה כי לא יוצר היררכיה ויזואלית</td>
+      </tr>
+      <tr>
+        <td>Category Selector בחיפוש</td>
+        <td>עובד ממשלתי מחפש סוגי תוכן שונים (שירות / אדם / טופס / נוהל). הפרדה לקטגוריות מחזירה תוצאות רלוונטיות יותר.</td>
+        <td>חיפוש גלובלי בלבד — נדחה בגלל תוצאות לא מדויקות</td>
+      </tr>
+      <tr>
+        <td>ברכת שלום אישית ב-Hero</td>
+        <td>יוצרת תחושת שייכות, מפחיתה מרחק פסיכולוגי מהמערכת, מגבירה מעורבות.</td>
+        <td>Hero גנרי ללא פרסונליזציה — נדחה</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ══ SECTION 8 – נגישות ════════════════════════ -->
+<section class="section" id="s8">
+  <div class="sec-head">
+    <div class="sec-num">8</div>
+    <div>
+      <div class="sec-eye">Accessibility</div>
+      <h2 class="sec-title">נגישות – WCAG 2.1 AA</h2>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px;">
+    <div class="card-title">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+      עיקרון
+    </div>
+    <p>הפורטל עוצב בהתאם לתקן WCAG 2.1 ברמה AA — הדרישה המינימלית לשירות ממשלתי ישראלי. זאת כוללת תמיכה בקוראי מסך, ניגוד צבעים, RTL מלא, ניווט במקלדת וכלי נגישות.</p>
+  </div>
+
+  <div class="check-list">
+    <div class="check-item">
+      <div class="check-ico pass"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="check-txt"><strong>ניגוד צבעים 4.5:1</strong> — כל הטקסטים על גבי רקעים כהים עומדים ביחס ניגוד מינימלי של 4.5:1. ציאן #35C0D0 על Navy #071223 מגיע ל-5.8:1.</div>
+    </div>
+    <div class="check-item">
+      <div class="check-ico pass"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="check-txt"><strong>Semantic HTML</strong> — מבנה כותרות H1→H2→H3 עוקב. כל אלמנט אינטראקטיבי מכיל aria-label. תמונות מכילות alt text.</div>
+    </div>
+    <div class="check-item">
+      <div class="check-ico pass"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="check-txt"><strong>Ticker ניתן לעצירה</strong> — לחצני עצירה/המשך מאפשרים שליטה לאנשים עם הפרעות קריאה או רגישות לתנועה. מימוש: כפתורי pause/play.</div>
+    </div>
+    <div class="check-item">
+      <div class="check-ico pass"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="check-txt"><strong>RTL מלא</strong> — כל הרכיבים בנויים ב-direction:rtl. אייקוני חצים, מרווחים, גריד ו-Flexbox מוגדרים לכיוון ימין-לשמאל.</div>
+    </div>
+    <div class="check-item">
+      <div class="check-ico pass"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="check-txt"><strong>Focus States</strong> — כל אלמנט אינטראקטיבי (כפתורים, קישורים, שדות) מוגדר עם outline ברור בניווט במקלדת.</div>
+    </div>
+    <div class="check-item">
+      <div class="check-ico pass"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="check-txt"><strong>פס נגישות</strong> — Access bar בראש העמוד עם כפתורי הגדלת/הקטנת גופן וניגוד גבוה — תמיכה בלקויי ראייה.</div>
+    </div>
+    <div class="check-item">
+      <div class="check-ico pass"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="check-txt"><strong>גופן עברי מותאם</strong> — Assistant נבנה במיוחד לעברית ומספק קריאות מיטבית בכל הגדלים, כולל גדלים קטנים (11–12px).</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══ SECTION 9 – Changelog ════════════════════════ -->
+<section class="section" id="s9">
+  <div class="sec-head">
+    <div class="sec-num" style="background:var(--gold);font-size:18px;">↻</div>
+    <div>
+      <div class="sec-eye">Changelog</div>
+      <h2 class="sec-title">עדכוני עיצוב – v1.1</h2>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      שינויים מאז גרסה 1.0
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
+
+      <div style="display:flex;gap:12px;padding:12px 16px;background:rgba(53,192,208,0.06);border:1px solid var(--bd);border-radius:6px;align-items:flex-start;">
+        <span class="tag tag-cyan" style="flex-shrink:0;margin-top:2px;">צבע</span>
+        <div>
+          <div style="font-size:13.5px;font-weight:700;color:var(--white);margin-bottom:4px;">Cyan על רקע בהיר → #1A3D6E</div>
+          <div style="font-size:12.5px;color:var(--t2);line-height:1.65;">כל טקסט ציאן שמופיע על כרטיסים/רקע לבן (תאריכי כתבות, קישורי "לכל הכתבות", eyebrows, תגיות מקור, Spotlight dept) עבר ל-Navy <code style="background:rgba(255,255,255,0.08);padding:1px 6px;border-radius:3px;">#1A3D6E</code> לעמידה בתקן WCAG 2.1 AA (ניגוד 7.2:1).</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:12px;padding:12px 16px;background:rgba(53,192,208,0.06);border:1px solid var(--bd);border-radius:6px;align-items:flex-start;">
+        <span class="tag tag-cyan" style="flex-shrink:0;margin-top:2px;">ניווט</span>
+        <div>
+          <div style="font-size:13.5px;font-weight:700;color:var(--white);margin-bottom:4px;">אייקוני SVG בשורת הניווט</div>
+          <div style="font-size:12.5px;color:var(--t2);line-height:1.65;">כל פריט ניווט קיבל אייקון SVG תואם-תוכן: 🏠 דף הבית · 🏢 שירותים · 👥 עובדים · 📄 טפסים · 📅 אירועים · 📚 למידה · ⭐ מה חדש. האייקונים ב-opacity 0.65 כברירת מחדל ← 1 ב-hover/active.</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:12px;padding:12px 16px;background:rgba(53,192,208,0.06);border:1px solid var(--bd);border-radius:6px;align-items:flex-start;">
+        <span class="tag tag-gold" style="flex-shrink:0;margin-top:2px;">לוגו</span>
+        <div>
+          <div style="font-size:13.5px;font-weight:700;color:var(--white);margin-bottom:4px;">לוגו Footer → אגף תקשוב</div>
+          <div style="font-size:12.5px;color:var(--t2);line-height:1.65;">לוגו ה-Footer הוחלף ללוגו הרשמי של "אגף תקשוב וניהול מערכות מידע" עם <code style="background:rgba(255,255,255,0.08);padding:1px 6px;border-radius:3px;">mix-blend-mode: screen</code> לביטול הרקע השחור.</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:12px;padding:12px 16px;background:rgba(53,192,208,0.06);border:1px solid var(--bd);border-radius:6px;align-items:flex-start;">
+        <span class="tag tag-navy" style="flex-shrink:0;margin-top:2px;">כרטיס</span>
+        <div>
+          <div style="font-size:13.5px;font-weight:700;color:var(--white);margin-bottom:4px;">Featured Card מורחב – ביטחון לאומי</div>
+          <div style="font-size:12.5px;color:var(--t2);line-height:1.65;">הכרטיס הראשי הורחב עם תגיות נושא (סייבר / שיתוף פעולה / ביטחון ימי), טקסט מלא ורצועת סטטיסטיקות (14 מדינות · 72h · 3,500 כוחות). התמונה הוחלפה לצילום דגלים ישראל-נאט"ו.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<!-- DOC FOOTER -->
+<footer style="background:var(--dk);border-top:1px solid var(--bd);padding:24px 0;margin-top:0;">
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;">
+    <div style="font-size:12px;color:var(--t3);">© 2025 משרד הביטחון · אגף דיגיטל וטכנולוגיות מידע · מסמך פנימי</div>
+    <div style="display:flex;gap:8px;">
+      <span class="tag tag-cyan">v1.1</span>
+      <span class="tag tag-navy">אפריל 2025</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Highlight active TOC item on scroll
+const sections = document.querySelectorAll('.section');
+const tocLinks = document.querySelectorAll('.toc-a');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      tocLinks.forEach(a => a.classList.remove('on'));
+      const active = document.querySelector('.toc-a[href="#' + e.target.id + '"]');
+      if (active) active.classList.add('on');
+    }
+  });
+}, { rootMargin: '-110px 0px -60% 0px', threshold: 0 });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
