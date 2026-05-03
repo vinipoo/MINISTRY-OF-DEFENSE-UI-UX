@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הגשת מטלה – פורטל עובדים משרד הביטחון</title>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:16px;scroll-behavior:smooth;}
+body{font-family:"Assistant",Arial,sans-serif;background:#071223;color:#FFF;direction:rtl;min-height:100vh;}
+a{text-decoration:none;color:inherit;}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:60px 24px;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 40%, rgba(53,192,208,0.07) 0%, transparent 70%),
+    linear-gradient(160deg, #050E1C 0%, #0B1B2E 50%, #071223 100%);
+  position:relative;overflow:hidden;
+  text-align:center;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(
+    90deg, transparent, transparent 40px,
+    rgba(53,192,208,0.025) 40px, rgba(53,192,208,0.025) 41px
+  );
+  pointer-events:none;
+}
+.hero::after{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(
+    0deg, transparent, transparent 40px,
+    rgba(53,192,208,0.015) 40px, rgba(53,192,208,0.015) 41px
+  );
+  pointer-events:none;
+}
+
+/* logos */
+.logos{
+  display:flex;align-items:center;justify-content:center;gap:28px;
+  margin-bottom:36px;position:relative;z-index:1;
+}
+.logo-mod{width:56px;height:56px;object-fit:contain;mix-blend-mode:screen;}
+.logo-sep{width:1px;height:48px;background:rgba(255,255,255,0.12);}
+.logo-agaf{width:64px;height:64px;object-fit:contain;mix-blend-mode:screen;}
+
+/* heading */
+.badge{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(53,192,208,0.15);border:1px solid rgba(53,192,208,0.35);
+  border-radius:3px;padding:4px 14px;
+  font-size:11px;font-weight:700;color:#35C0D0;
+  letter-spacing:.1em;text-transform:uppercase;
+  margin-bottom:18px;position:relative;z-index:1;
+}
+.badge::before{content:'';width:6px;height:6px;border-radius:50%;background:#35C0D0;}
+h1{
+  font-size:42px;font-weight:900;color:#FFF;line-height:1.15;
+  margin-bottom:10px;position:relative;z-index:1;
+}
+h1 span{color:#35C0D0;}
+.subtitle{
+  font-size:16px;color:rgba(255,255,255,0.5);
+  margin-bottom:12px;position:relative;z-index:1;
+  font-weight:400;
+}
+.dept{
+  font-size:13px;color:rgba(255,255,255,0.3);
+  margin-bottom:56px;position:relative;z-index:1;
+}
+.dept strong{color:rgba(255,255,255,0.55);font-weight:600;}
+
+/* deliverables grid */
+.grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:18px;max-width:920px;width:100%;
+  position:relative;z-index:1;
+  margin-bottom:56px;
+}
+
+.card{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.09);
+  border-radius:14px;
+  padding:28px 24px 24px;
+  text-align:right;
+  transition:all .2s;
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.card::before{
+  content:'';position:absolute;inset:0;border-radius:14px;
+  background:linear-gradient(135deg,rgba(53,192,208,0.06) 0%,transparent 60%);
+  opacity:0;transition:opacity .2s;pointer-events:none;
+}
+.card:hover{
+  border-color:rgba(53,192,208,0.35);
+  transform:translateY(-3px);
+  box-shadow:0 12px 36px rgba(0,0,0,0.4);
+}
+.card:hover::before{opacity:1;}
+
+.card-num{
+  font-size:11px;font-weight:800;color:rgba(53,192,208,0.5);
+  letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px;
+  display:flex;align-items:center;gap:8px;
+}
+.card-num::after{content:'';flex:1;height:1px;background:rgba(255,255,255,0.06);}
+
+.card-icon{
+  width:52px;height:52px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:16px;
+}
+.card-icon svg{width:26px;height:26px;}
+
+.card-title{font-size:18px;font-weight:800;color:#FFF;margin-bottom:6px;line-height:1.25;}
+.card-desc{font-size:13px;color:rgba(255,255,255,0.45);line-height:1.65;flex:1;margin-bottom:20px;}
+
+.card-link{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:10px 18px;border-radius:7px;
+  font-size:13.5px;font-weight:700;
+  transition:all .15s;width:fit-content;
+}
+.card-link svg{width:14px;height:14px;flex-shrink:0;}
+
+.link-figma{background:#1E1E1E;color:#FFF;border:1px solid rgba(255,255,255,0.15);}
+.link-figma:hover{background:#2D2D2D;border-color:rgba(255,255,255,0.28);}
+.link-demo{background:#35C0D0;color:#FFF;}
+.link-demo:hover{background:#28A0AE;}
+.link-spec{background:#1A3D6E;color:#FFF;}
+.link-spec:hover{background:#0F2A4A;}
+
+/* meta bar */
+.meta{
+  display:flex;align-items:center;gap:24px;
+  position:relative;z-index:1;
+  padding:14px 24px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:40px;
+}
+.meta-item{display:flex;flex-direction:column;align-items:center;gap:2px;}
+.meta-label{font-size:10px;color:rgba(255,255,255,0.3);font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
+.meta-val{font-size:13px;color:rgba(255,255,255,0.75);font-weight:600;}
+.meta-sep{width:1px;height:28px;background:rgba(255,255,255,0.08);}
+
+/* bottom bar */
+.bottom{
+  position:relative;z-index:1;
+  margin-top:48px;
+  font-size:12px;color:rgba(255,255,255,0.2);
+  display:flex;align-items:center;gap:8px;
+}
+.bottom::before,.bottom::after{content:'';flex:1;height:1px;background:rgba(255,255,255,0.06);max-width:120px;}
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  h1{font-size:30px;}
+  .grid{grid-template-columns:1fr;max-width:480px;}
+  .meta{flex-wrap:wrap;justify-content:center;gap:16px;border-radius:16px;padding:18px 20px;}
+  .meta-sep{display:none;}
+}
+@media(max-width:600px){
+  h1{font-size:24px;}
+  .subtitle{font-size:14px;}
+  .logos{gap:18px;}
+  .logo-mod{width:42px;height:42px;}
+  .logo-agaf{width:48px;height:48px;}
+  .grid{max-width:100%;}
+  .card{padding:22px 18px 20px;}
+  .card-title{font-size:16px;}
+  .meta{padding:14px 16px;}
+  .meta-item{min-width:40%;}
+  .bottom{font-size:11px;}
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+
+  <!-- Logos -->
+  <div class="logos">
+    <img src="data:image/png;base64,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" class="logo-mod" alt="משרד הביטחון">
+    <div class="logo-sep"></div>
+    <img src="data:image/png;base64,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" class="logo-agaf" alt="אגף תקשוב" style="mix-blend-mode:screen;">
+  </div>
+
+  <!-- Heading -->
+  <div class="badge">מטלת בית · UX/UI</div>
+  <h1>אפיון ועיצוב מחדש<br><span>פורטל עובדים – משרד הביטחון</span></h1>
+  <p class="subtitle">דף הבית לפורטל הארגוני הפנימי</p>
+  <p class="dept">אגף דיגיטל וטכנולוגיית המידע · <strong>אפריל 2025</strong></p>
+
+  <!-- Deliverables -->
+  <div class="grid">
+
+    <!-- Figma -->
+    <div class="card">
+      <div class="card-num">01 · קובץ Figma</div>
+      <div class="card-icon" style="background:rgba(30,30,30,0.6);border:1px solid rgba(255,255,255,0.1);">
+        <svg viewBox="0 0 38 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M19 28a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z" fill="#1ABCFE"/>
+          <path d="M0 47a9.5 9.5 0 0 1 9.5-9.5H19V47a9.5 9.5 0 0 1-19 0z" fill="#0ACF83"/>
+          <path d="M19 0v19h9.5a9.5 9.5 0 0 0 0-19H19z" fill="#FF7262"/>
+          <path d="M0 9.5a9.5 9.5 0 0 0 9.5 9.5H19V0H9.5A9.5 9.5 0 0 0 0 9.5z" fill="#F24E1E"/>
+          <path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z" fill="#A259FF"/>
+        </svg>
+      </div>
+      <div class="card-title">עיצוב ב-Figma</div>
+      <div class="card-desc">קובץ Figma המכיל את עיצוב דף הבית המלא לתצוגת דסקטופ 1920px, כולל Color Styles, Text Styles, Components ו-Variants.</div>
+      <a href="https://www.figma.com/design/xWecrxIioHVhK8vZMVqsDT/%D7%9E%D7%A9%D7%A8%D7%93-%D7%94%D7%91%D7%98%D7%97%D7%95%D7%9F-%D7%93%D7%A3-%D7%94%D7%91%D7%99%D7%AA-%D7%9C%D7%A4%D7%95%D7%A8%D7%98%D7%9C-%D7%90%D7%A8%D7%92%D7%95%D7%A0%D7%99?node-id=0-1&t=Dx0WcFBdJvNeIA7Y-1" target="_blank" class="card-link link-figma">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        פתח ב-Figma
+      </a>
+    </div>
+
+    <!-- Demo -->
+    <div class="card">
+      <div class="card-num">02 · דמו אינטראקטיבי</div>
+      <div class="card-icon" style="background:rgba(53,192,208,0.12);border:1px solid rgba(53,192,208,0.2);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#35C0D0" stroke-width="2" stroke-linecap="round">
+          <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+        </svg>
+      </div>
+      <div class="card-title">דמו דף הבית</div>
+      <div class="card-desc">גרסה HTML אינטראקטיבית מלאה של דף הבית לפורטל, כולל כל הרכיבים: Header, Hero, Ticker, כרטיסי חדשות, עדכונים וזרקור.</div>
+      <a href="https://htmlpreview.github.io/?https://github.com/vinipoo/MINISTRY-OF-DEFENSE-UI-UX/blob/main/%D7%9E%D7%A9%D7%A8%D7%93%20%D7%94%D7%91%D7%99%D7%AA%D7%97%D7%95%D7%9F/v7/portal-redesign-mockup.html" target="_blank" class="card-link link-demo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        צפה בדמו
+      </a>
+    </div>
+
+    <!-- Spec -->
+    <div class="card">
+      <div class="card-num">03 · הנחיות אפיון</div>
+      <div class="card-icon" style="background:rgba(26,61,110,0.4);border:1px solid rgba(53,120,200,0.25);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#8DBEF0" stroke-width="2" stroke-linecap="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+        </svg>
+      </div>
+      <div class="card-title">הנחיות אפיון ועיצוב</div>
+      <div class="card-desc">מסמך מפורט הכולל: שיקולי UX, פרסונות משתמשים, היררכיית תוכן, פלטת צבעים, טיפוגרפיה, קומפוננטות, החלטות עיצוב ועמידה בנגישות WCAG 2.1 AA.</div>
+      <a href="https://htmlpreview.github.io/?https://github.com/vinipoo/MINISTRY-OF-DEFENSE-UI-UX/blob/main/%D7%9E%D7%A9%D7%A8%D7%93%20%D7%94%D7%91%D7%99%D7%AA%D7%97%D7%95%D7%9F/v7/design-spec.html" target="_blank" class="card-link link-spec">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        צפה במסמך
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Meta bar -->
+  <div class="meta">
+    <div class="meta-item">
+      <div class="meta-label">מגיש</div>
+      <div class="meta-val">יוסי פובלאייב</div>
+    </div>
+    <div class="meta-sep"></div>
+    <div class="meta-item">
+      <div class="meta-label">תפקיד</div>
+      <div class="meta-val">UX/UI Designer</div>
+    </div>
+    <div class="meta-sep"></div>
+    <div class="meta-item">
+      <div class="meta-label">מסגרת</div>
+      <div class="meta-val">מטלת בית · אגף דיגיטל</div>
+    </div>
+    <div class="meta-sep"></div>
+    <div class="meta-item">
+      <div class="meta-label">תאריך הגשה</div>
+      <div class="meta-val">03.05.2026</div>
+    </div>
+    <div class="meta-sep"></div>
+    <div class="meta-item">
+      <div class="meta-label">כלי עיצוב</div>
+      <div class="meta-val">Figma · HTML/CSS</div>
+    </div>
+    <div class="meta-sep"></div>
+    <div class="meta-item">
+      <div class="meta-label">תצוגת יעד</div>
+      <div class="meta-val">Desktop 1920px</div>
+    </div>
+  </div>
+
+  <div class="bottom">© 2025 משרד הביטחון · אגף דיגיטל וטכנולוגיית המידע · מסמך פנימי</div>
+
+</section>
+
+</body>
+</html>
